@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen Dashboard — Ali-Baba's Treasure</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">🏺</div>
+    <h2>Kitchen Dashboard</h2>
+    <p>Ali-Baba's Treasure</p>
+    <div class="form-group" style="margin-top:2rem">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()" />
+    </div>
+    <button class="btn btn-primary btn-full" onclick="doLogin()" style="margin-top:1rem">Enter</button>
+    <div class="login-error" id="loginError"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>🏺</span>
+      <div>
+        <div class="sidebar-title">Ali-Baba's</div>
+        <div class="sidebar-sub">Kitchen Dashboard</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link active" data-view="orders" onclick="switchView('orders')">
+        <span>📋</span> Live Orders
+        <span class="sidebar-badge" id="pendingBadge">0</span>
+      </a>
+      <a class="sidebar-link" data-view="history" onclick="switchView('history')">
+        <span>📁</span> Order History
+      </a>
+      <a class="sidebar-link" data-view="stats" onclick="switchView('stats')">
+        <span>📊</span> Statistics
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-outline-sm" onclick="doLogout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-title" id="topbarTitle">Live Orders</div>
+      <div class="topbar-right">
+        <div class="live-dot"></div>
+        <span class="live-label">Auto-refresh 10s</span>
+        <span class="topbar-time" id="topbarTime"></span>
+      </div>
+    </div>
+
+    <!-- VIEW: ORDERS -->
+    <div class="view" id="viewOrders">
+      <div class="orders-filter">
+        <button class="filter-pill active" data-status="all">All</button>
+        <button class="filter-pill" data-status="new">New</button>
+        <button class="filter-pill" data-status="preparing">Preparing</button>
+        <button class="filter-pill" data-status="ready">Ready</button>
+        <button class="filter-pill" data-status="delivered">Done</button>
+      </div>
+      <div class="orders-grid" id="ordersGrid"></div>
+    </div>
+
+    <!-- VIEW: HISTORY -->
+    <div class="view" id="viewHistory" style="display:none">
+      <div class="hist-toolbar">
+        <input type="text" id="adminSearch" placeholder="Search name, phone, receipt..." class="search-input" />
+        <select id="adminPayFilter" class="filter-select">
+          <option value="all">All Payments</option>
+          <option value="card">Card</option>
+          <option value="transfer">Transfer</option>
+          <option value="cash">Cash</option>
+        </select>
+        <select id="adminTypeFilter" class="filter-select">
+          <option value="all">All Types</option>
+          <option value="delivery">Delivery</option>
+          <option value="pickup">Pickup</option>
+        </select>
+      </div>
+      <div id="adminHistList" class="history-list"></div>
+    </div>
+
+    <!-- VIEW: STATS -->
+    <div class="view" id="viewStats" style="display:none">
+      <div id="statsContent"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

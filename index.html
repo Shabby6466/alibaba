@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali-Baba's Treasure — Order Direct</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="logo-icon">🏺</span>
+      <div>
+        <div class="logo-title">Ali-Baba's Treasure</div>
+        <div class="logo-sub">Mediterranean Restaurant · Daejeon</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#track">Track</a></li>
+      <li><a href="admin.html" target="_blank" class="nav-admin">Kitchen</a></li>
+    </ul>
+    <button class="cart-btn" id="cartToggleBtn">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMobileMenu()">Home</a>
+    <a href="#menu" onclick="closeMobileMenu()">Menu</a>
+    <a href="#order" onclick="closeMobileMenu()">Order</a>
+    <a href="#track" onclick="closeMobileMenu()">Track Order</a>
+    <a href="admin.html" target="_blank" onclick="closeMobileMenu()">Kitchen Dashboard</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Mediterranean Cuisine · Daejeon</div>
+    <h1>Ali-Baba's<br><span>Treasure</span></h1>
+    <p>Order directly from us — no middleman fees, faster service, better prices.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-primary">Order Now</a>
+      <a href="#track" class="btn btn-outline">Track Order</a>
+    </div>
+    <div class="hero-info">
+      <div class="info-chip">📍 Yuseong District, Daejeon</div>
+      <div class="info-chip">🛵 Delivery Available</div>
+      <div class="info-chip">🏃 Pickup Option</div>
+      <div class="info-chip">💳 Card · Transfer · Cash</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECT ORDER BANNER -->
+<section class="direct-banner">
+  <div class="container">
+    <div class="direct-banner-inner">
+      <div class="direct-main">
+        <div class="direct-title">Why order directly from us?</div>
+        <div class="direct-sub">Skip the apps — same food, better deal for both of us.</div>
+      </div>
+      <div class="direct-benefits">
+        <div class="benefit-item">
+          <div class="benefit-icon">💸</div>
+          <div>
+            <div class="benefit-title">No App Commissions</div>
+            <div class="benefit-desc">Apps charge us 10–30% per order. We pass those savings to you.</div>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">⚡</div>
+          <div>
+            <div class="benefit-title">Direct & Faster</div>
+            <div class="benefit-desc">Your order goes straight to our kitchen — no middleware delays.</div>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">📞</div>
+          <div>
+            <div class="benefit-title">Real Support</div>
+            <div class="benefit-desc">Issues? You reach us directly — not a call center.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section" id="menu">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Menu</h2>
+      <p>Fresh ingredients, authentic recipes</p>
+    </div>
+    <div class="category-tabs" id="categoryTabs"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="section section-dark" id="order">
+  <div class="container">
+    <div class="section-header">
+      <h2>Place Your Order</h2>
+      <p>Direct to our kitchen — no apps, no fees</p>
+    </div>
+    <div class="order-layout">
+
+      <!-- STEP 1: Type -->
+      <div class="order-step" id="stepType">
+        <div class="step-label">1 — How would you like your order?</div>
+        <div class="order-type-toggle">
+          <button class="type-btn active" id="btnDelivery" data-type="delivery">
+            <span class="type-icon">🛵</span>
+            <span class="type-name">Delivery</span>
+            <span class="type-desc">We bring it to you</span>
+          </button>
+          <button class="type-btn" id="btnPickup" data-type="pickup">
+            <span class="type-icon">🏃</span>
+            <span class="type-name">Pickup</span>
+            <span class="type-desc">Collect at restaurant</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Customer info -->
+      <div class="order-step" id="stepCustomer">
+        <div class="step-label">2 — Your details</div>
+        <div class="customer-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name *</label>
+              <input type="text" id="custName" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label>Phone *</label>
+              <input type="tel" id="custPhone" placeholder="010-XXXX-XXXX" />
+            </div>
+          </div>
+          <div class="form-group" id="addressGroup">
+            <label>Delivery Address *</label>
+            <input type="text" id="custAddress" placeholder="Full address including floor/unit" />
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Cart -->
+      <div class="order-step">
+        <div class="step-label">3 — Your cart</div>
+        <div class="cart-panel" id="cartPanel">
+          <div class="cart-empty" id="cartEmpty">
+            <div class="cart-empty-icon">🛒</div>
+            <p>Your cart is empty</p>
+            <a href="#menu" class="btn btn-outline-sm">Browse Menu</a>
+          </div>
+          <div id="cartItems"></div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Payment & submit -->
+      <div class="order-step" id="cartFooter" style="display:none">
+        <div class="step-label">4 — Payment & confirm</div>
+        <div class="cart-summary">
+          <div class="summary-row"><span>Subtotal</span><span id="subtotal">₩0</span></div>
+          <div class="summary-row" id="deliveryFeeRow" style="display:none"><span>Delivery fee</span><span id="deliveryFeeAmt">₩0</span></div>
+          <div class="summary-row total-row"><span>Total</span><span id="totalAmount">₩0</span></div>
+        </div>
+        <div class="payment-select">
+          <label>Payment Method</label>
+          <div class="payment-options">
+            <label class="pay-option"><input type="radio" name="payment" value="card" checked /> <span>💳 Card</span></label>
+            <label class="pay-option"><input type="radio" name="payment" value="transfer" /> <span>🏦 Transfer</span></label>
+            <label class="pay-option"><input type="radio" name="payment" value="cash" /> <span>💵 Cash</span></label>
+          </div>
+        </div>
+        <div class="customer-note">
+          <label>Special requests (optional)</label>
+          <textarea id="orderNote" placeholder="Allergies, spice level, no onions..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" id="placeOrderBtn">Confirm Order</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ORDER TRACKING -->
+<section class="section" id="track">
+  <div class="container">
+    <div class="section-header">
+      <h2>Track Your Order</h2>
+      <p>Enter your receipt number to check status</p>
+    </div>
+    <div class="track-layout">
+      <div class="track-search">
+        <input type="text" id="trackInput" placeholder="Receipt number (e.g. 0001)" class="search-input track-search-input" />
+        <button class="btn btn-primary" id="trackBtn">Track</button>
+      </div>
+      <div id="trackResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h3>Your Cart</h3>
+    <button class="drawer-close" id="drawerClose">✕</button>
+  </div>
+  <div id="drawerItems" class="drawer-items"></div>
+  <div class="drawer-footer" id="drawerFooter" style="display:none">
+    <div class="summary-row total-row"><span>Total</span><span id="drawerTotal">₩0</span></div>
+    <a href="#order" class="btn btn-primary btn-full" id="drawerOrderBtn" onclick="closeDrawer()">Go to Order</a>
+  </div>
+</div>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">🏺 Ali-Baba's Treasure</div>
+        <p class="footer-desc">Authentic Mediterranean cuisine in Daejeon. Order directly from us for the best experience.</p>
+      </div>
+      <div>
+        <h4>Location</h4>
+        <p>2nd Floor, 79 Gungdong-ro 18beon-gil<br>Yuseong District, Daejeon<br>South Korea</p>
+      </div>
+      <div>
+        <h4>Order Direct</h4>
+        <p>Order online right here — no app needed.</p>
+        <h4 style="margin-top:1rem">Payment</h4>
+        <p>Card · Bank Transfer · Cash</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Ali-Baba's Treasure · All rights reserved</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
